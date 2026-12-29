@@ -6,44 +6,40 @@
 <title>Secret Stash Extra Catalog</title>
 <style>
 :root{color-scheme:dark}
-body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:760px;margin:0 auto;padding:32px 20px 48px}
-h1{font-size:1.7rem;line-height:1.25;margin:0 0 8px}
-h2{font-size:1.15rem;margin:28px 0 8px}
+body{margin:0;background:#0d1117;color:#e6edf3;font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:28px 18px 44px}
+h1{font-size:1.65rem;line-height:1.2;margin:0 0 6px}
 p{margin:8px 0}
 a{color:#7cc4ff}
-code{background:#161b22;border:1px solid #30363d;border-radius:4px;padding:1px 5px;font-size:.92em;word-break:break-all}
-ol{padding-left:22px}
-li{margin:6px 0}
-pre{background:#161b22;border:1px solid #30363d;border-radius:6px;padding:10px 12px;overflow:auto;font-size:.86em;white-space:pre-wrap;word-break:break-all}
-.note{color:#9da7b3;font-size:.9rem}
+button{display:block;width:100%;margin:18px 0 8px;padding:15px 18px;border:0;border-radius:10px;background:#238636;color:#fff;font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer}
+button:active{transform:translateY(1px)}
+code{background:#161b22;border:1px solid #30363d;border-radius:4px;padding:1px 5px;font-size:.88em;word-break:break-all}
+.url{display:block;margin:8px 0 0;padding:10px 12px;background:#161b22;border:1px solid #30363d;border-radius:8px;font:13px/1.45 ui-monospace,Menlo,monospace;word-break:break-all;color:#c9d1d9}
+ol{padding-left:22px;margin:18px 0 0}
+li{margin:8px 0}
+.note{margin-top:26px;color:#9da7b3;font-size:.86rem}
 </style>
 </head>
 <body>
 <main>
-<h1>Secret Stash Extra Catalog (optional)</h1>
-<p>Separate third-party metadata catalog for <a href="https://foxtrotdev.github.io/secret-stash-catalogs-updater/">Secret Stash Catalogs Updater</a> (SSCU). Metadata and links only; no game files are hosted here.</p>
+<h1>Secret Stash Extra Catalog</h1>
+<p>Optional extra catalog for <a href="https://foxtrotdev.github.io/secret-stash-catalogs-updater/">Secret Stash Catalogs Updater</a>.</p>
 
-<h2>Catalog URL</h2>
-<pre>https://raw.githubusercontent.com/MightyPonny/secret-stash-extra-catalog/main/superpsx-commercial.json</pre>
+<button id="copy" type="button">Copy catalog URL</button>
+<code class="url" id="url">https://raw.githubusercontent.com/MightyPonny/secret-stash-extra-catalog/main/superpsx-commercial.json</code>
 
-<h2>Add it in SSCU</h2>
 <ol>
-<li>Open SSCU on the PS4 &rarr; <strong>Links</strong>.</li>
-<li>Scan the QR code with your phone (same Wi-Fi) or press <strong>Square</strong> to type the link on the PS4.</li>
-<li>On the phone page, paste the catalog URL above and press <strong>Send to PS4</strong>. Or paste the whole JSON catalog and press <strong>Send JSON</strong>.</li>
-<li>In SSCU open <strong>Home</strong> &rarr; press <strong>Cross</strong> on <strong>Update catalogs</strong> and wait for <strong>Done</strong>.</li>
-<li>Restart Secret Stash &rarr; <strong>Settings</strong> &rarr; <strong>Catalogs</strong>, select <code>superpsx-commercial</code>, then open <strong>Games</strong>.</li>
-<li>Pick a title &rarr; <strong>Download</strong>.</li>
+<li>On the PS4 open SSCU &rarr; <strong>Links</strong> and scan the QR with your phone.</li>
+<li>On the phone page paste the URL above and press <strong>Send to PS4</strong>.</li>
+<li>In SSCU open <strong>Home</strong> &rarr; <strong>Update catalogs</strong> and wait for <strong>Done</strong>.</li>
+<li>Restart Secret Stash &rarr; <strong>Settings</strong> &rarr; <strong>Catalogs</strong> &rarr; select <code>superpsx-commercial</code> &rarr; <strong>Games</strong>.</li>
 </ol>
 
-<h2>Download links</h2>
-<p>Catalog entries link to external hosts (1fichier, password shown in catalog). Slow speeds and daily limits are normal.</p>
-
-<h2>Remove the catalog</h2>
-<p>In SSCU &rarr; <strong>Catalog</strong> &rarr; <strong>Manage catalogs...</strong>, select <code>superpsx-commercial.json</code> and press <strong>Triangle</strong> (Remove). Restore the same way from <strong>Disabled</strong> with <strong>Cross</strong>. Restart Secret Stash afterwards.</p>
-
-<p class="note">Legal: metadata and links only; all titles belong to their respective owners. Use at your own discretion. Not affiliated with Sony, PlayStation, or Secret Stash.</p>
+<p class="note">Metadata and links only. All titles belong to their respective owners. Use at your own discretion.</p>
 </main>
+<script>
+const btn=document.getElementById('copy'),url=document.getElementById('url').textContent.trim();
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(url)}catch(e){const t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy catalog URL',1500)});
+</script>
 </body>
 </html>
