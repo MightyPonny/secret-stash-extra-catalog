@@ -17,3 +17,8 @@ Legal: links/metadata only; all titles belong to their respective owners. Use at
 (Archive.org / FPKGi / SuperPSX). They are not part of the clean SSCU app; provided as-is.
 `tests/` holds their synthetic-fixture tests (no commercial game data in repo; the catalog JSON
 in this repo contains metadata/links only).
+
+
+## Contributing
+
+One title per line in `superpsx-commercial.json`. Add or fix a title and open a pull request.
